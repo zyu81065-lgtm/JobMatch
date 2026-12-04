@@ -1,0 +1,28 @@
+{
+  "python": "3.9.6",
+  "sqlite": "3.51.0",
+  "system": "Darwin",
+  "machine": "arm64",
+  "integrity": "ok",
+  "foreign_key_violations": 0,
+  "jobs_without_exactly_one_original": 0,
+  "scan": {
+    "plan": [
+      "SCAN job_posting",
+      "USE TEMP B-TREE FOR ORDER BY"
+    ],
+    "median_ms": 12.3599,
+    "runs": 31,
+    "rows": 30
+  },
+  "planner": {
+    "plan": [
+      "SEARCH job_posting USING COVERING INDEX source_city_lookup (source_city_id=?)"
+    ],
+    "median_ms": 0.0072,
+    "runs": 31,
+    "rows": 30
+  },
+  "snapshot_pay_query": 41,
+  "after_failed_transaction": 0
+}

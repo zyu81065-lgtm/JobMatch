@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JobMatch · Job search</title><link rel="stylesheet" href="/app.css">
+<script defer src="/labels.js"></script><script defer src="/app.js"></script>
+</head><body>
+<header><div class="bar"><a class="brand" href="#jobs"><b class="mark" aria-hidden="true">J</b>JobMatch</a>
+<nav aria-label="Main navigation"><a href="#jobs">Job search</a><a href="#match">Resume matching</a><a href="#orgs">Employers</a></nav></div></header>
+<main><p id="global" role="status">Connecting to the local jobs database…</p>
+<section id="jobs" hidden><div class="intro"><div><h1>Job search</h1><p id="scope"></p></div><span class="date" id="snapshot"></span></div>
+<div class="work"><aside><form id="filters"><h2>Search filters</h2>
+<label>Job title<input name="q" type="search" placeholder="Search titles in their original language"></label>
+<details><summary>Employer or department</summary><label>Name<input name="org" type="search" placeholder="Enter part of a name"></label></details>
+<label>Work city<select name="city"></select></label>
+<div id="cityScope" hidden>
+<label class="tick"><input type="checkbox" name="loose" value="1" aria-describedby="cityHelp"><span id="cityLabel">Include jobs with no stated work location</span></label>
+<small id="cityHelp"></small></div>
+<label>Source city<select name="source"></select></label>
+<details><summary>Qualifications</summary><p>Jobs with no stated minimum stay in your results.</p><label>Your education<select name="education"></select></label>
+<label>Years of work experience<input name="years" type="number" min="0" max="80" step="1" placeholder="Any"></label></details>
+<details id="wage"><summary>Pay</summary><p>Only postings with a known amount, currency and pay period qualify.</p>
+<label>Pay to compare<select id="payType"></select></label><label>Minimum amount<input type="number" name="floor" min="0" step="any" placeholder="e.g. 10000"></label></details>
+<label class="tick"><input type="checkbox" name="history" value="1">Include cancelled postings and past deadlines</label>
+<button class="primary">Search jobs</button><button class="plain" type="reset">Reset filters</button></form></aside>
+<div class="results"><div id="employerChip"></div><div id="jobsList" aria-live="polite"></div></div></div></section>
+
+<section id="match" hidden><div class="intro"><div><h1>Resume matching</h1><p>Review your skills and qualifications to find jobs and see the wording behind each match.</p></div></div>
+<div class="work"><aside><form id="profile"><h2>Your resume</h2>
+<button type="button" id="chooseFile">Choose a resume file</button><input hidden id="file" type="file" aria-label="Resume file" accept=".txt,.docx,.pdf"><span id="filename"></span>
+<small>TXT, DOCX or text-based PDF, up to 3 MiB. Files are read locally.</small>
+<label>Or paste your resume<textarea id="resumeText" rows="4" placeholder="Include your education, experience and skills"></textarea></label>
+<div class="inline"><button type="button" id="parseText">Extract skills</button><button type="button" id="sample">Try a sample</button></div>
+<p id="parseStatus" role="status"></p><fieldset><legend>Confirm your skills</legend><div id="skillSet"></div></fieldset>
+<label>Education<select id="edu"></select></label><label>Years of work experience<input id="years" type="number" step="1" min="0" max="80" placeholder="Unspecified"></label>
+<button class="primary" id="matchSubmit">Find matches</button></form></aside>
+<div class="results"><label id="historyLabel" hidden>Matching history on this device<select id="runs"></select></label><div id="matchList" aria-live="polite"></div><button id="forget" class="plain" hidden>Delete this resume, matches and feedback</button></div></div></section>
+
+<section id="orgs" hidden><div class="intro"><div><h1>Employers</h1><p>Employers are grouped within each source document. Vacancy totals count only postings that specify an exact number of openings.</p></div></div>
+<form id="orgForm" class="strip"><label>Employer name<input type="search" name="q" placeholder="Enter part of a name"></label><button class="primary">Search employers</button></form><div id="orgList" aria-live="polite"></div></section>
+</main><dialog id="drawer"><div class="dialogbar"><strong>Job details</strong><button id="close" aria-label="Close job details">Close</button></div><article id="detail"></article></dialog>
+</body></html>

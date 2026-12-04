@@ -1,0 +1,5 @@
+Alex Lin (fictional sample resume)
+Education: Bachelor's degree
+Work experience: 2 years
+Skills: Python, SQL and data analysis.
+I use Python to clean data, write SQL queries and present findings to my team.

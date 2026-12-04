@@ -1,0 +1,9 @@
+# large data files are distributed as release assets, not committed
+data/
+# python
+__pycache__/
+*.py[cod]
+*.sqlite3-journal
+# os
+.DS_Store
+Thumbs.db

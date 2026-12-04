@@ -1,0 +1,26 @@
+erDiagram
+    CITY ||--o{ JOB_POSTING : "采集来源城市"
+    CITY o|--o{ JOB_POSTING : "岗位归属城市"
+    JOB_POSTING ||--o{ JOB_CITY : "实际工作地"
+    CITY ||--o{ JOB_CITY : "对应城市"
+    SOURCE_DOCUMENT ||--o{ EMPLOYER : "文档范围内确认单位"
+    EMPLOYER o|--o{ JOB_POSTING : "招聘"
+    JOB_POSTING ||--|{ JOB_SOURCE : "一条原记录及可选修订"
+    SOURCE_DOCUMENT ||--o{ JOB_SOURCE : "记录出处"
+    JOB_POSTING ||--o{ JOB_LABEL : "省区及用工标签"
+    JOB_POSTING ||--o{ PAY_OPTION : "待遇方案"
+    JOB_POSTING ||--o| JOB_PAY_CONTEXT : "整岗薪资依据及补充描述"
+    JOB_POSTING ||--o{ JOB_SKILL : "招聘技能及证据"
+    SKILL ||--o{ JOB_SKILL : "命中"
+    SKILL ||--o{ RESUME_SKILL : "具备"
+    RESUME ||--o{ RESUME_SKILL : "声明技能"
+    EDUCATION_LEVEL o|--o{ JOB_POSTING : "可用于筛选的最低学历"
+    EDUCATION_LEVEL o|--o{ RESUME : "学历"
+    DATASET_SNAPSHOT {
+        int singleton PK
+        text as_of_date
+    }
+    RESUME ||--o| MATCH_RUN : "确认后生成"
+    MATCH_RUN ||--o{ MATCH_ITEM : "推荐记录"
+    JOB_POSTING ||--o{ MATCH_ITEM : "被推荐"
+    MATCH_ITEM ||--o| FEEDBACK : "用户评价"
