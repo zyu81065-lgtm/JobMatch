@@ -3,6 +3,45 @@
 > **Source code repository:** https://github.com/zyu81065-lgtm/JobMatch
 > **Demonstration video:** video link pending
 
+## English summary
+
+**What it is.** JobMatch is a local, single-user web application that turns 207 heterogeneous Chinese
+public-recruitment announcements into one searchable database of 66,349 postings (snapshot 28 November 2026).
+Every displayed value keeps its evidence: the announcement entry page, the parsed file, the row locator
+inside that file and the file's SHA-256.
+
+**Structure.**
+
+```
+app.py            HTTP server and /api routes (Python standard library only)
+service.py        SQL for search, detail, employers, matching, feedback and forgetting a resume
+resumes.py        TXT / DOCX / PDF text extraction and dictionary-based suggestions
+db/schema.sql     18 tables, 3 views, keys, CHECK constraints and indexes
+db/rebuild.py     import script: 38-column CSV -> database, with validation
+db/queries.sql    the six business queries
+web/              HTML, CSS and vanilla JavaScript front end
+tests/            smoke tests and the query benchmark
+docs/             design notes, field dictionary, source list, recorded results
+examples/         fictional sample resume used in the demonstration
+vendor/           pypdf and typing_extensions wheels, so nothing is installed at run time
+```
+
+**Dependencies.** Python 3.9 or later with a SQLite build that supports JSON functions and window functions
+(verified on Python 3.9.6 and SQLite 3.51.0). No third-party packages are needed: `pypdf` (BSD-3-Clause) and
+`typing_extensions` (PSF-2.0) ship as wheels under `vendor/` and are added to `sys.path` at run time.
+
+**How to run.** Unpack the folder, then
+
+```sh
+python3 app.py --open        # Windows: py -3 app.py --open
+```
+
+and open http://127.0.0.1:8765. `start.command` (macOS) and `start.bat` (Windows) do the same. Tests:
+`python3 tests/smoke.py` and `python3 tests/evaluate.py`.
+
+**Data.** `data/jobs.csv` (38 columns, one row per posting) and `data/jobmatch.sqlite3` are attached to the
+release `v1.0-snapshot-2026-11-28`; see the section below.
+
 ## 数据文件（不在仓库里）
 
 `data/` 目录体积过大，不进入版本库，请从本仓库的 **Releases** 页面下载后放到仓库根目录：
